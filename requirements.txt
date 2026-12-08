@@ -112,7 +112,7 @@ pydantic-core==2.46.4
 pydantic-settings==2.14.1
 pygments==2.20.0
 pyhelper-utils==2.0.2
-pyjwt==2.12.1
+pyjwt==2.15.1
 pynacl==1.6.2
 pyperclip==1.11.0
 pytest==9.0.3
