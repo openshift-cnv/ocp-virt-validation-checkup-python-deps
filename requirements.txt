@@ -13,7 +13,7 @@ bs4==0.0.2
 cachebox==5.2.3
 cachetools==7.2.0
 caio==0.12.9
-certifi==2026.7.22
+certifi==2026.11.20
 cffi==2.1.1 ; platform_python_implementation != 'PyPy'
 charset-normalizer==3.5.1
 click==8.5.0
