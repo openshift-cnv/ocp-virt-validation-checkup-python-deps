@@ -1,4 +1,4 @@
-aiofile==3.12.3
+aiofile==3.14.0
 annotated-types==0.8.0
 anyio==4.16.0
 asttokens==3.0.2
@@ -9,9 +9,8 @@ beartype==0.23.1
 beautifulsoup4==4.15.0
 bitmath==2.1.1
 bs4==0.0.2
-cachebox==6.2.11
 cachetools==8.0.5
-caio==0.12.10
+caio==1.0.0
 certifi==2026.11.20
 cffi==2.1.1 ; platform_python_implementation != 'PyPy'
 charset-normalizer==3.5.3
@@ -20,10 +19,10 @@ cloup==4.1.0
 colorama==0.4.6 ; sys_platform == 'win32'
 colorlog==6.12.0
 cryptography==51.0.1
-cyclopts==5.7.3
+cyclopts==5.7.6
 dacite==1.9.3
 decorator==5.3.2
-deepdiff==9.2.1
+deepdiff==9.3.0
 defusedxml==0.7.1
 deprecation==2.1.0
 dictdiffer==0.10.0
@@ -35,14 +34,14 @@ durationpy==0.12
 email-validator==2.4.0
 exceptiongroup==1.3.2
 executing==2.3.0
-fastmcp==4.2.7
-fastmcp-slim==4.2.7
+fastmcp==4.2.9
+fastmcp-slim==4.2.9
 griffelib==2.4.1
 h11==0.16.0
-httpcore2==2.18.0 ; sys_platform != 'emscripten'
-httpx2==2.18.0
+httpcore2==2.18.1 ; sys_platform != 'emscripten'
+httpx2==2.18.1
 httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
-idna==3.21
+idna==3.22
 importlib-metadata==10.2.0
 importlib-resources==7.1.0
 iniconfig==2.3.1
@@ -51,12 +50,12 @@ ipdb==0.13.13
 ipython==9.19.1
 ipython-pygments-lexers==1.2.0
 iso8601==2.1.0
-jedi==0.20.1
+jedi==0.20.2
 jinja2==3.1.6
 jira==3.10.5
 jmespath==1.1.0
 joserfc==1.8.0
-jsonpatch==1.48
+jsonpatch==1.49
 jsonpointer==3.12
 jsonref==1.1.0
 jsons==1.6.3
@@ -77,7 +76,7 @@ netaddr==1.3.0
 oauthlib==4.0.1
 openapi-pydantic==0.6.0
 openshift-python-utilities==6.0.16
-openshift-python-wrapper==11.0.156
+openshift-python-wrapper==11.0.157
 openshift-python-wrapper-data-collector==2.0.15
 openstacksdk==4.26.0
 opentelemetry-api==1.46.1
@@ -85,11 +84,11 @@ orderly-set==5.5.0
 os-service-types==1.9.0
 packaging==26.4
 paramiko==5.1.0
-parso==0.8.7
+parso==0.8.8
 pathable==0.6.0
 pbr==7.1.3
 pexpect==4.9.0
-platformdirs==4.14.9
+platformdirs==4.15.1
 pluggy==1.7.0
 podman==5.8.0
 prompt-toolkit==3.0.53
@@ -121,11 +120,11 @@ python-dateutil==4.0.0
 python-dotenv==1.2.4
 python-multipart==0.0.34
 python-rrmngmnt==0.2.3
-python-simple-logger==2.0.21
-python-slugify==9.2.0
+python-simple-logger==2.0.22
+python-slugify==9.2.1
 pyvmomi==9.1.2.0
 pywin32==312 ; sys_platform == 'win32'
-pyyaml==6.0.4
+pyyaml==6.0.5
 referencing==0.37.0
 remote-pdb==2.1.0
 requests==2.34.2
@@ -140,26 +139,26 @@ setuptools==84.2.1
 sh==2.4.0
 shortuuid==1.0.13
 six==1.17.0
-soupsieve==4.1.4
+soupsieve==4.1.5
 sqlalchemy==2.1.10
-sse-starlette==3.7.1
+sse-starlette==4.0.0
 stack-data==0.6.3
 starlette==1.10.0
 stevedore==5.10.0
 text-unidecode==1.3
-timeout-sampler==1.1.3
+timeout-sampler==1.2.0
 traitlets==5.16.1
 truststore==0.10.5 ; sys_platform != 'emscripten'
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 typish==1.9.3
 tzdata==2026.6
-uncalled-for==0.6.4
-urllib3==2.8.0
-uvicorn==0.55.0
+uncalled-for==0.7.0
+urllib3==2.8.1
+uvicorn==0.57.0
 watchfiles==1.3.0
 wcwidth==0.9.6
 websocket-client==1.9.2
 websockets==17.4
-xmltodict==1.0.6
+xmltodict==1.1.1
 zipp==4.1.2
