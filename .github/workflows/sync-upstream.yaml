@@ -160,14 +160,75 @@ jobs:
           done
           echo "Building s390x wheels for: $REQS"
 
+          # The script is written here, not checked out of the matrix branch:
+          # this workflow file (from the default branch) runs against every
+          # branch the job checks out.
+          cat > "${RUNNER_TEMP}/build-s390x-wheels.sh" << 'EOF'
+          #!/bin/bash
+          set -euo pipefail
+
+          apt-get update
+          apt-get install -y cargo rustc libffi-dev libssl-dev
+          pip install --upgrade pip wheel setuptools setuptools-rust maturin
+
+          # caio 1.x links io-uring 0.7. That crate's prebuilt bindings already
+          # match s390x: the kernel uapi uses the int-ll64 __u64 typedef, the
+          # same one as the x86_64 bindings, and syscall numbers 425/426/427
+          # come from libc. The crate still refuses unknown architectures
+          # unless this cfg is set. Generating bindings with bindgen is the
+          # wrong fix here: Debian's linux-libc-dev is older than the header
+          # those bindings were generated from, so the result does not compile.
+          # Apply the cfg only while rustc is compiling the io_uring crate.
+          cat > /usr/local/bin/rustc-io-uring-s390x << 'WRAP'
+          #!/bin/bash
+          crate=""
+          prev=""
+          for arg in "$@"; do
+            case "${arg}" in
+              --crate-name=*)
+                crate="${arg#--crate-name=}"
+                break
+                ;;
+            esac
+            if [ "${prev}" = "--crate-name" ]; then
+              crate="${arg}"
+              break
+            fi
+            prev="${arg}"
+          done
+          if [ "${crate}" = "io_uring" ] || [ "${crate}" = "io-uring" ]; then
+            echo "compiling ${crate} with io_uring_skip_arch_check" >&2
+            exec /usr/bin/rustc --cfg io_uring_skip_arch_check "$@"
+          fi
+          exec /usr/bin/rustc "$@"
+          WRAP
+          chmod +x /usr/local/bin/rustc-io-uring-s390x
+
+          CAIO_REQS=""
+          REST_REQS=""
+          for spec in ${REQS}; do
+            case "${spec}" in
+              caio==*) CAIO_REQS="${CAIO_REQS} ${spec}" ;;
+              *) REST_REQS="${REST_REQS} ${spec}" ;;
+            esac
+          done
+
+          if [ -n "${CAIO_REQS}" ]; then
+            # shellcheck disable=SC2086
+            RUSTC=/usr/local/bin/rustc-io-uring-s390x pip wheel --no-deps --wheel-dir /deps ${CAIO_REQS}
+          fi
+          if [ -n "${REST_REQS}" ]; then
+            # shellcheck disable=SC2086
+            pip wheel --no-deps --wheel-dir /deps ${REST_REQS}
+          fi
+          EOF
+          chmod +x "${RUNNER_TEMP}/build-s390x-wheels.sh"
+
           docker run --rm --platform linux/s390x \
             -v "$PWD/deps:/deps" \
-            -v "$PWD/requirements.txt:/requirements.txt" \
-            python:3.14 bash -c "
-              apt-get update && apt-get install -y cargo rustc libffi-dev libssl-dev &&
-              pip install --upgrade pip wheel setuptools setuptools-rust maturin &&
-              pip wheel --no-deps --wheel-dir /deps $REQS
-            "
+            -v "${RUNNER_TEMP}/build-s390x-wheels.sh:/build-s390x-wheels.sh:ro" \
+            -e REQS="$REQS" \
+            python:3.14 bash /build-s390x-wheels.sh
 
           echo "After s390x build: $(ls deps/ | wc -l) package files"
 
